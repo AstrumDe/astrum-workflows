@@ -47,7 +47,7 @@ jobs:
         # Проверяем project_type (работает)
         PROJECT_TYPE="${{ inputs.project_type }}"
         case "$PROJECT_TYPE" in
-          "admin"|"user")
+          "admin"|"user"|"doc")
             echo "✅ Valid project type: $PROJECT_TYPE"
             ;;
           *)
