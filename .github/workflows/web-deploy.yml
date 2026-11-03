@@ -18,12 +18,13 @@ on:
         default: ''
         description: 'dev | test | production.'
     secrets:
+      # Telegram необязателен: без токена шаг уведомления пропускается (напр. в astrum-documentation)
       TELEGRAM_BOT_TOKEN:
-        required: true
+        required: false
       TELEGRAM_CHAT_ID_1:
-        required: true
+        required: false
       TELEGRAM_CHAT_ID_2:
-        required: true
+        required: false
       PRODUCTION_API_URL:
         required: true
       DEV_API_URL:
@@ -187,6 +188,11 @@ jobs:
     - name: Send Telegram notification
       if: always()
       run: |
+        if [ -z "${{ secrets.TELEGRAM_BOT_TOKEN }}" ]; then
+          echo "ℹ️ Telegram secrets not set — skipping notification"
+          exit 0
+        fi
+
         STATUS_EMOJI="✅"
         STATUS_TEXT="deployed successfully"
         if [ "${{ job.status }}" != "success" ]; then
