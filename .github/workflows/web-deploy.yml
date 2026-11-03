@@ -10,7 +10,7 @@ on:
       node_version:
         required: false
         type: string
-        default: '20.17.0'
+        default: '24.11.1'
         description: 'Node.js version'
       environment:
         required: false
@@ -28,12 +28,13 @@ on:
         required: true
       DEV_API_URL:
         required: true
+      # TEST_API_URL и P2P_* нужны только admin/user; doc их не передаёт
       TEST_API_URL:
-        required: true
+        required: false
       P2P_DEV_API_URL:
-        required: true
+        required: false
       P2P_PRODUCTION_API_URL:
-        required: true
+        required: false
 
 jobs:
   deploy:
