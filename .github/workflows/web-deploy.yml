@@ -36,6 +36,9 @@ on:
         required: false
       P2P_PRODUCTION_API_URL:
         required: false
+      # Read-доступ к приватным репозиториям AstrumDe, которые тянутся как git-зависимости (@astrum/ui-kit)
+      UI_KIT_TOKEN:
+        required: false
 
 jobs:
   deploy:
@@ -86,6 +89,12 @@ jobs:
         cache: 'yarn'
     
     - name: Install dependencies
+      # Токен отдаётся git только на этот шаг через env, а не git config --global:
+      # раннер self-hosted, глобальный конфиг с токеном остался бы на машине.
+      env:
+        GIT_CONFIG_COUNT: ${{ secrets.UI_KIT_TOKEN && '1' || '0' }}
+        GIT_CONFIG_KEY_0: url.https://x-access-token:${{ secrets.UI_KIT_TOKEN }}@github.com/AstrumDe/.insteadOf
+        GIT_CONFIG_VALUE_0: https://github.com/AstrumDe/
       run: yarn install --frozen-lockfile
     
     - name: Set environment variables
