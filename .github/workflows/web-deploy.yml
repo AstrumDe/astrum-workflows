@@ -46,6 +46,10 @@ jobs:
     
     steps:
     - uses: actions/checkout@v4
+      with:
+        # Иначе checkout пишет в .git/config заголовок с GITHUB_TOKEN (видит только этот репозиторий),
+        # и git при yarn install шлёт его вместо UI_KIT_TOKEN → «Repository not found» для приватного кита.
+        persist-credentials: false
     
     - name: Validate inputs
       run: |
