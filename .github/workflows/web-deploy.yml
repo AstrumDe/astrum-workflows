@@ -36,6 +36,11 @@ on:
         required: false
       P2P_PRODUCTION_API_URL:
         required: false
+      # Сервис аналитики (раздел «Статистика») — нужен только admin
+      ANALYTICS_DEV_API_URL:
+        required: false
+      ANALYTICS_PRODUCTION_API_URL:
+        required: false
       # Read-доступ к приватным репозиториям AstrumDe, которые тянутся как git-зависимости (@astrum/ui-kit)
       UI_KIT_TOKEN:
         required: false
@@ -129,18 +134,21 @@ jobs:
           "production")
             echo "VITE_API_URL=${{ secrets.PRODUCTION_API_URL }}" > .env
             echo "VITE_P2P_URL=${{ secrets.P2P_PRODUCTION_API_URL }}" >> .env
+            echo "VITE_ANALYTICS_URL=${{ secrets.ANALYTICS_PRODUCTION_API_URL }}" >> .env
             DEPLOY_PATH="/opt/github-runner/prod-web/$PROJECT_TYPE"
             ENVIRONMENT="production"
             ;;
           "dev")
             echo "VITE_API_URL=${{ secrets.DEV_API_URL }}" > .env
             echo "VITE_P2P_URL=${{ secrets.P2P_DEV_API_URL }}" >> .env
+            echo "VITE_ANALYTICS_URL=${{ secrets.ANALYTICS_DEV_API_URL }}" >> .env
             DEPLOY_PATH="/opt/github-runner/dev-web/$PROJECT_TYPE"
             ENVIRONMENT="development"
             ;;
           "test")
             echo "VITE_API_URL=${{ secrets.TEST_API_URL }}" > .env
             echo "VITE_P2P_URL=${{ secrets.P2P_DEV_API_URL }}" >> .env
+            echo "VITE_ANALYTICS_URL=${{ secrets.ANALYTICS_DEV_API_URL }}" >> .env
             DEPLOY_PATH="/opt/github-runner/test-web/$PROJECT_TYPE"
             ENVIRONMENT="test"
             ;;
