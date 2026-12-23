@@ -17,6 +17,11 @@ on:
         type: string
         default: ''
         description: 'dev | test | production.'
+      beta:
+        required: false
+        type: boolean
+        default: false
+        description: 'Вторая версия проекта: папка <project_type>-beta, адрес с префиксом /beta'
     secrets:
       # Telegram необязателен: без токена шаг уведомления пропускается (напр. в astrum-documentation)
       TELEGRAM_BOT_TOKEN:
@@ -77,9 +82,10 @@ jobs:
         echo "Branch: $BRANCH_NAME"
         echo "Event: $EVENT_NAME"
         
-        # Автодеплой только для dev
-        if [ "$EVENT_NAME" = "push" ] && [ "$BRANCH_NAME" != "dev" ]; then
-          echo "❌ Auto-deploy only allowed for dev branch"
+        # Автодеплой только для dev, для беты — только для ui-rework
+        AUTO_BRANCH="${{ inputs.beta && 'ui-rework' || 'dev' }}"
+        if [ "$EVENT_NAME" = "push" ] && [ "$BRANCH_NAME" != "$AUTO_BRANCH" ]; then
+          echo "❌ Auto-deploy only allowed for $AUTO_BRANCH branch"
           exit 1
         fi
         
@@ -158,6 +164,13 @@ jobs:
             ;;
         esac
         
+        # Бета живёт рядом с основной версией: своя папка и префикс адреса (читает vite.config проекта)
+        if [ "${{ inputs.beta }}" = "true" ]; then
+          echo "VITE_BASE_PREFIX=/beta" >> .env
+          DEPLOY_PATH="$DEPLOY_PATH-beta"
+          PROJECT_TYPE="$PROJECT_TYPE-beta"
+        fi
+
         # Проверяем что директория существует
         if [ ! -d "$DEPLOY_PATH" ]; then
           echo "❌ Deploy directory does not exist: $DEPLOY_PATH"
