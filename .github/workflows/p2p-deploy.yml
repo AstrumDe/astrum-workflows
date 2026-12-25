@@ -8,7 +8,7 @@ on:
   workflow_call:
     inputs:
       component:
-        description: api | chat | app
+        description: api | chat | app | app-asia
         type: string
         required: true
       environment:
@@ -62,7 +62,7 @@ jobs:
             *) echo "::error::unknown environment: $TARGET_ENV"; exit 1 ;;
           esac
           case "$COMPONENT" in
-            api|chat|app) ;;
+            api|chat|app|app-asia) ;;
             *) echo "::error::unknown component: $COMPONENT"; exit 1 ;;
           esac
           # Set by bootstrap-host.sh in the runner's .env, not by the caller.
